@@ -1,0 +1,23 @@
+local Choice = {}
+Choice.__index = Choice
+
+function Choice:new(o)
+	o = o or {}
+	setmetatable(o, self)
+	-- Valores default
+	o.description = o.description or "A unknown choice."
+	o.destination = o.destination or "Nowhere"
+	o.condition = o.condition or nil
+
+	return o
+end
+
+function Choice:hasCondition()
+	return self.condition ~= nil
+end
+
+function Choice:runCondition()
+	return true
+end
+
+return Choice
