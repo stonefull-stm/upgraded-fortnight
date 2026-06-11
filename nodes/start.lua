@@ -22,10 +22,16 @@ local node = Node:new({
   ]],
 	choices = {
 		Choice:new({
-			"kalandra.start",
-			"Para a praia ensolarada de kalandra",
+			destination = "kalandra.start",
+			description = "Para a praia ensolarada de kalandra",
 		}),
-		Choice:new({ "nyff.start", "Para as montanhas geladas de Nyff" }),
+		Choice:new({
+			destination = "nyff.start",
+			description = "Para as montanhas geladas de Nyff",
+			condition = function()
+				return game.banana
+			end,
+		}),
 	},
 })
 

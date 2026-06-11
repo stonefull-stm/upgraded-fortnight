@@ -22,4 +22,21 @@ function utils.centeredString(text, n)
 	return (chars .. " " .. text .. " " .. chars)
 end
 
+function utils.getOS()
+	local separador = package.config:sub(1, 1)
+	if separador == "\\" then
+		return "Windows"
+	else
+		return "Unix (Linux / macOS)"
+	end
+end
+
+function utils.clearScreen()
+	if utils.getOS() == "Windows" then
+		os.execute("cls")
+	else
+		os.execute("clear")
+	end
+end
+
 return utils

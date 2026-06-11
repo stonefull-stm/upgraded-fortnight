@@ -17,6 +17,9 @@ function Choice:hasCondition()
 end
 
 function Choice:runCondition()
+	if self.condition ~= nil and type(self.condition) == "function" then
+		return self.condition()
+	end
 	return true
 end
 

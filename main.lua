@@ -11,5 +11,10 @@ _G.game = gameData
 nodeLoader.loadNodes()
 game.activeNode = nodeLoader.getInitialNode()
 
+if nodeLoader.hasErrors() then
+	print("Found errors... Aborting game!")
+	os.exit()
+end
+
 local engine = Engine:new()
 engine:runMainLoop()
