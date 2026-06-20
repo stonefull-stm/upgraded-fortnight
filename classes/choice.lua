@@ -8,7 +8,7 @@ function Choice:new(o)
 	o.description = o.description or "A unknown choice."
 	o.destination = o.destination or "Nowhere"
 	o.condition = o.condition or nil
-
+	o.routine = o.routine or nil
 	return o
 end
 
@@ -21,6 +21,12 @@ function Choice:runCondition()
 		return self.condition()
 	end
 	return true
+end
+
+function Choice:runRoutine()
+	if self.routine ~= nil and type(self.routine) == "function" then
+		self.routine()
+	end
 end
 
 return Choice

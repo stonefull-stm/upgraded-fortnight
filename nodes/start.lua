@@ -28,9 +28,6 @@ local node = Node:new({
 		Choice:new({
 			destination = "nyff.start",
 			description = "Para as montanhas geladas de Nyff",
-			condition = function()
-				return game.banana
-			end,
 		}),
 	},
 })

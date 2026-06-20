@@ -22,6 +22,8 @@ function Engine:runMainLoop()
 		self:showChoices(validChoices)
 		local choiceIndex = self:askForInput(#validChoices)
 		local choice = validChoices[choiceIndex]
+		-- Executar rotina da escolha
+		choice:runRoutine()
 		-- Avançar para o destino selecionado
 		local destinantionId = choice.destination
 		local destinationNode = nodeLoader.getNode(destinantionId)

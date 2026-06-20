@@ -8,7 +8,7 @@ function Node:new(o)
 	setmetatable(o, self)
 	-- Valores default
 	o.id = o.id or utils.gerarId(8)
-	o.title = o.title or "Unknown Place"
+	o.title = o.title or ""
 	o.description = o.description or "A unknown place."
 	o.header = o.header or ("You are at " .. o.title)
 	o.choices = o.choices or {}
