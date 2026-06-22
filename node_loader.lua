@@ -35,6 +35,7 @@ function nodeLoader.loadNodes()
 	initialNode = require("nodes.start")
 	nodeDictionary[initialNode.id] = initialNode
 	loadNode("nodes.nyff.start")
+	loadNode("nodes.nyff.congelou")
 	loadNode("nodes.kalandra.start")
 
 	-- Validate destinations

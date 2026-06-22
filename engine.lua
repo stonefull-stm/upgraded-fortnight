@@ -17,6 +17,19 @@ function Engine:runMainLoop()
 		utils.clearScreen()
 		-- Exibe node e suas choices
 		self:printNode(node)
+
+		-- Processar fim do jogo
+		if node.gameOver then
+			print()
+			print(color.red("===== Game over ====="))
+			print()
+			os.exit()
+		elseif node.gameWon then
+			print()
+			print(color.blue("===== Você venceu o jogo! ====="))
+			print()
+			os.exit()
+		end
 		local validChoices = self:getValidChoices(node)
 		-- Exibe opções de destino e aguarda resposta
 		self:showChoices(validChoices)

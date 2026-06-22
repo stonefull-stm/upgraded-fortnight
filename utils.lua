@@ -19,9 +19,12 @@ function utils.centeredString(text, n)
 	local textLength = string.len(text)
 	local charLength = math.floor((n - textLength) / 2)
 	local chars = string.rep("=", charLength - 1)
-	local textToPrint = (textLength > 0) and "[" .. text .. "]" or "=="
-
-	return (chars .. textToPrint .. chars)
+	local textToPrint = (textLength > 0) and "[" .. text:upper() .. "]" or "=="
+	if textLength + charLength * 2 < n then
+		return (chars .. textToPrint .. chars .. "=")
+	else
+		return (chars .. textToPrint .. chars)
+	end
 end
 
 function utils.getOS()

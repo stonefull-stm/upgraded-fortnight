@@ -10,8 +10,10 @@ function Node:new(o)
 	o.id = o.id or utils.gerarId(8)
 	o.title = o.title or ""
 	o.description = o.description or "A unknown place."
-	o.header = o.header or ("You are at " .. o.title)
+	o.header = o.header or ("Você está em " .. o.title)
 	o.choices = o.choices or {}
+	o.gameOver = o.gameOver or false
+	o.gameWon = o.gameWon or false
 
 	return o
 end
