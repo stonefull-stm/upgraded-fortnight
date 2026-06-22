@@ -31,6 +31,10 @@ function Engine:runMainLoop()
 			os.exit()
 		end
 		local validChoices = self:getValidChoices(node)
+		if #validChoices == 0 then
+			warn(color.yellow("Nenhuma escolha válida para o node " .. node.id))
+			os.exit()
+		end
 		-- Exibe opções de destino e aguarda resposta
 		self:showChoices(validChoices)
 		local choiceIndex = self:askForInput(#validChoices)
