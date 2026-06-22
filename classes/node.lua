@@ -9,8 +9,8 @@ function Node:new(o)
 	-- Valores default
 	o.id = o.id or utils.gerarId(8)
 	o.title = o.title or ""
-	o.description = o.description or "A unknown place."
-	o.header = o.header or ("Você está em " .. o.title)
+	o.description = o.description or "Um lugar desconhecido."
+	o.header = o.header or nil
 	o.choices = o.choices or {}
 	o.gameOver = o.gameOver or false
 	o.gameWon = o.gameWon or false

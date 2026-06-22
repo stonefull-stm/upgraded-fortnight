@@ -51,6 +51,8 @@ function Engine:printNode(node)
 	if node.header then
 		print(color.red(string.rep("=", 50)))
 		print(node.header)
+	elseif node.gameOver then
+		print(utils.getGameOverHeader())
 	end
 	print(color.paint(utils.centeredString(node.title, 50), color.codes.black, color.codes.bg_white))
 	print(node.description)
