@@ -19,15 +19,28 @@ local function loadNode(path)
 	if not success then
 		warn(color.red("Falha ao carregar o node " .. path .. ". O node não existe."))
 		hasErrors = true
-		return
+		return nil
 	end
 	local node = nodeOrError ---@type Node
 	if nodeDictionary[node.id] ~= nil then
 		warn(color.red("Falha ao carregar o node " .. path .. ". O ID " .. node.id .. " já está registrado."))
 		hasErrors = true
-		return
+		return nil
 	end
 	nodeDictionary[node.id] = node
+	return node
+end
+
+local function loadNodesFromChoices(parentNode)
+	for _, choice in pairs(parentNode.choices) do
+		local destinationId = choice.destination
+		if not nodeDictionary[destinationId] then
+			local childNode = loadNode("nodes." .. destinationId)
+			if childNode then
+				loadNodesFromChoices(childNode)
+			end
+		end
+	end
 end
 
 function nodeLoader.loadNodes()
@@ -37,6 +50,9 @@ function nodeLoader.loadNodes()
 	loadNode("nodes.nyff.start")
 	loadNode("nodes.nyff.congelou")
 	loadNode("nodes.kalandra.start")
+
+	-- Load nodes recursively
+	loadNodesFromChoices(initialNode)
 
 	-- Validate destinations
 	for id, node in pairs(nodeDictionary) do
